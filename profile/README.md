@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://www.scaleway.com/"><img src="https://img.shields.io/badge/Scaleway-Cloud-4F0599" alt="Scaleway"></a>
   <a href="https://opentofu.org/"><img src="https://img.shields.io/badge/OpenTofu%20%7C%20Terraform-%E2%89%A5%201.11-7B42BC" alt="OpenTofu | Terraform >= 1.11"></a>
-  <a href="https://github.com/orgs/tf-scaleway-modules/repositories"><img src="https://img.shields.io/badge/Modules-14%20released-success" alt="14 modules released"></a>
+  <a href="https://github.com/orgs/tf-scaleway-modules/repositories"><img src="https://img.shields.io/badge/Modules-20%20released-success" alt="20 modules released"></a>
   <a href="https://opensource.org/licenses/Apache-2.0"><img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="License: Apache 2.0"></a>
 </p>
 
@@ -42,6 +42,12 @@ This organization provides **reusable infrastructure modules** to help teams bui
 | [terraform-scaleway-serverless](https://github.com/tf-scaleway-modules/terraform-scaleway-serverless) | 🆕 Serverless Containers, Functions, and Jobs, private by default, with crons, triggers, and custom domains. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-serverless?label=) |
 | [terraform-scaleway-opensearch](https://github.com/tf-scaleway-modules/terraform-scaleway-opensearch) | 🆕 Managed OpenSearch deployments on a Private Network, public endpoint opt-in. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-opensearch?label=) |
 | [terraform-scaleway-gen-ai](https://github.com/tf-scaleway-modules/terraform-scaleway-gen-ai) | 🆕 Managed Inference deployments, custom models, and least-privilege Generative APIs access. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-gen-ai?label=) |
+| [terraform-scaleway-load-balancer](https://github.com/tf-scaleway-modules/terraform-scaleway-load-balancer) | 🆕 Load Balancers, private by default, with backends, frontends, Let's Encrypt certificates, ACLs, and routes. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-load-balancer?label=) |
+| [terraform-scaleway-container-registry](https://github.com/tf-scaleway-modules/terraform-scaleway-container-registry) | 🆕 Private Container Registry namespaces with optional least-privilege pull and push keys in Secret Manager. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-container-registry?label=) |
+| [terraform-scaleway-project](https://github.com/tf-scaleway-modules/terraform-scaleway-project) | 🆕 Projects with an optional organization billing budget, alerts, and notifications. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-project?label=) |
+| [terraform-scaleway-edge-services](https://github.com/tf-scaleway-modules/terraform-scaleway-edge-services) | 🆕 Edge Services (CDN, managed TLS, WAF on by default) in front of a bucket or a Load Balancer. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-edge-services?label=) |
+| [terraform-scaleway-observability](https://github.com/tf-scaleway-modules/terraform-scaleway-observability) | 🆕 Cockpit data sources, least-privilege tokens in Secret Manager, and the alert manager. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-observability?label=) |
+| [terraform-scaleway-transactional-email](https://github.com/tf-scaleway-modules/terraform-scaleway-transactional-email) | 🆕 Transactional Email domains with SPF, DKIM, and DMARC records, validation, and an optional sending key. | ![release](https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-transactional-email?label=) |
 
 ---
 
@@ -49,22 +55,16 @@ This organization provides **reusable infrastructure modules** to help teams bui
 
 | Module | Description |
 |--------|-------------|
-| terraform-scaleway-load-balancer | Load Balancers with frontends, backends, health checks, certificates, and ACLs. |
-| terraform-scaleway-container-registry | Container Registry namespaces with privacy settings and image retention. |
-| terraform-scaleway-observability | Cockpit observability: data sources, alert managers, contact points, and tokens. |
 | terraform-scaleway-messaging | Messaging and Queuing: NATS accounts, Queues, and Topics & Events. |
+| terraform-scaleway-autoscaling | Instance groups, templates, and scaling policies behind a Load Balancer. |
+| terraform-scaleway-hybrid-connectivity | Site-to-site VPN and InterLink to on-premises networks. |
+| terraform-scaleway-file-storage | Shared NFS file systems for Instances and Kubernetes. |
 
 ## 🤝 Contributing
 
-Contributions are **welcome and encouraged**.
+Contributions are **welcome and encouraged**: bug reports and feature requests in each module's Issues tab, questions and module proposals in the [organization discussions](https://github.com/orgs/tf-scaleway-modules/discussions), fixes and features as pull requests into `main` with a [Conventional Commits](https://www.conventionalcommits.org/) title.
 
-You can help by:
-
-- 🐞 Reporting bugs or requesting features via GitHub Issues  
-- 🔧 Submitting pull requests with clear descriptions  
-- 📚 Improving documentation or examples  
-
-Please follow existing conventions and keep changes focused and well-scoped.
+Read the [contributing guide](https://github.com/tf-scaleway-modules/.github/blob/main/CONTRIBUTING.md) before opening a pull request, and report vulnerabilities privately as described in the [security policy](https://github.com/tf-scaleway-modules/.github/blob/main/SECURITY.md).
 
 ---
 
