@@ -21,7 +21,7 @@
 
 ## Why these modules
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" valign="top" width="50%">
       <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/principles/secure.svg" alt="Secure by default" width="72" height="72"><br>
@@ -66,79 +66,75 @@ Twenty released modules, grouped by what you are building. Each name links to it
 
 <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/found.svg" alt="Foundation &amp; Identity" width="100%">
 
-<table>
+<table width="100%">
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-project">Project</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-project?label=" alt="latest release"><br><sub>Projects with an optional organization billing budget, alerts, and notifications.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-project">Project</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-project?label=" alt="latest release"><br><sub>Projects with an optional organization billing budget.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-iam">IAM</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-iam?label=" alt="latest release"><br><sub>Users, applications, groups, policies, and API keys.</sub></td>
   </tr>
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-secrets-and-keys">Secrets &amp; Keys</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-secrets-and-keys?label=" alt="latest release"><br><sub>Secret Manager secrets and Key Manager keys.</sub></td>
-    <td valign="top" width="50%">&nbsp;</td>
+    <td colspan="2" valign="top" width="100%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-secrets-and-keys">Secrets &amp; Keys</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-secrets-and-keys?label=" alt="latest release"><br><sub>Secret Manager secrets and Key Manager keys.</sub></td>
   </tr>
 </table>
 
 <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/net.svg" alt="Networking &amp; Delivery" width="100%">
 
-<table>
+<table width="100%">
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-network">Network</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-network?label=" alt="latest release"><br><sub>VPCs, Private Networks, Public Gateways, routes, and IPAM.</sub></td>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-load-balancer">Load Balancer</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-load-balancer?label=" alt="latest release"><br><sub>Private by default, with backends, frontends, Let's Encrypt certificates, ACLs, and routes.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-network">Network</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-network?label=" alt="latest release"><br><sub>VPCs, Private Networks, Public Gateways, routes, and IPAM.</sub></td>
+    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-load-balancer">Load Balancer</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-load-balancer?label=" alt="latest release"><br><sub>Private by default, with Let's Encrypt, ACLs, and routes.</sub></td>
   </tr>
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-edge-services">Edge Services</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-edge-services?label=" alt="latest release"><br><sub>CDN, managed TLS, and WAF on by default, in front of a bucket or a Load Balancer.</sub></td>
+    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-edge-services">Edge Services</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-edge-services?label=" alt="latest release"><br><sub>CDN, managed TLS, and WAF on by default.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-domains">Domains</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-domains?label=" alt="latest release"><br><sub>Domains, DNS zones, and records.</sub></td>
   </tr>
 </table>
 
 <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/comp.svg" alt="Compute &amp; Containers" width="100%">
 
-<table>
+<table width="100%">
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-compute">Compute</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-compute?label=" alt="latest release"><br><sub>Instances, volumes, IPs, and security groups.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-compute">Compute</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-compute?label=" alt="latest release"><br><sub>Instances, volumes, IPs, and security groups.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-elastic-metal">Elastic Metal</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-elastic-metal?label=" alt="latest release"><br><sub>Elastic Metal bare-metal servers.</sub></td>
   </tr>
   <tr>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-kubernetes">Kubernetes</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-kubernetes?label=" alt="latest release"><br><sub>Kubernetes (Kapsule) clusters and pools.</sub></td>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-serverless">Serverless</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-serverless?label=" alt="latest release"><br><sub>Serverless Containers, Functions, and Jobs, private by default, with crons, triggers, and custom domains.</sub></td>
+    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-serverless">Serverless</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-serverless?label=" alt="latest release"><br><sub>Containers, Functions, and Jobs, private by default.</sub></td>
   </tr>
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-container-registry">Container Registry</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-container-registry?label=" alt="latest release"><br><sub>Private namespaces with optional least-privilege pull and push keys in Secret Manager.</sub></td>
-    <td valign="top" width="50%">&nbsp;</td>
+    <td colspan="2" valign="top" width="100%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-container-registry">Container Registry</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-container-registry?label=" alt="latest release"><br><sub>Private namespaces with least-privilege pull and push keys.</sub></td>
   </tr>
 </table>
 
 <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/data.svg" alt="Data &amp; Storage" width="100%">
 
-<table>
+<table width="100%">
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-storage">Storage</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-storage?label=" alt="latest release"><br><sub>Object Storage buckets, policies, encryption, and Block Storage volumes.</sub></td>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-rdb">RDB</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-rdb?label=" alt="latest release"><br><sub>Managed PostgreSQL and MySQL, users, backups, and read replicas.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-storage">Storage</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-storage?label=" alt="latest release"><br><sub>Object Storage buckets and Block Storage volumes.</sub></td>
+    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-rdb">RDB</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-rdb?label=" alt="latest release"><br><sub>PostgreSQL and MySQL, users, backups, and read replicas.</sub></td>
   </tr>
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-redis">Redis</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-redis?label=" alt="latest release"><br><sub>Managed Redis with TLS, a write-only admin password, and a private network or ACL-guarded public endpoint.</sub></td>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb">MongoDB</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-mongodb?label=" alt="latest release"><br><sub>Managed MongoDB with write-only passwords, users, snapshots, and restore.</sub></td>
+    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-redis">Redis</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-redis?label=" alt="latest release"><br><sub>Managed Redis with TLS and a write-only admin password.</sub></td>
+    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb">MongoDB</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-mongodb?label=" alt="latest release"><br><sub>Managed MongoDB with users, snapshots, and restore.</sub></td>
   </tr>
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-opensearch">OpenSearch</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-opensearch?label=" alt="latest release"><br><sub>Managed OpenSearch on a Private Network, public endpoint opt-in.</sub></td>
-    <td valign="top" width="50%">&nbsp;</td>
+    <td colspan="2" valign="top" width="100%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-opensearch">OpenSearch</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-opensearch?label=" alt="latest release"><br><sub>OpenSearch on a Private Network, public endpoint opt-in.</sub></td>
   </tr>
 </table>
 
 <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/ai.svg" alt="AI" width="100%">
 
-<table>
+<table width="100%">
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-gen-ai">Gen AI</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-gen-ai?label=" alt="latest release"><br><sub>Managed Inference deployments, custom models, and least-privilege Generative APIs access.</sub></td>
-    <td valign="top" width="50%">&nbsp;</td>
+    <td colspan="2" valign="top" width="100%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-gen-ai">Gen AI</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-gen-ai?label=" alt="latest release"><br><sub>Managed Inference, custom models, and least-privilege API access.</sub></td>
   </tr>
 </table>
 
 <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/ops.svg" alt="Operations &amp; Communication" width="100%">
 
-<table>
+<table width="100%">
   <tr>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-observability">Observability</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-observability?label=" alt="latest release"><br><sub>Cockpit data sources, least-privilege tokens in Secret Manager, and the alert manager.</sub></td>
-    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-transactional-email">Transactional Email</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-transactional-email?label=" alt="latest release"><br><sub>Domains with SPF, DKIM, and DMARC records, validation, and an optional sending key.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-observability">Observability</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-observability?label=" alt="latest release"><br><sub>Cockpit data sources, scoped tokens, and the alert manager.</sub></td>
+    <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-transactional-email">Transactional Email</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-transactional-email?label=" alt="latest release"><br><sub>SPF, DKIM, and DMARC records, validation, and a sending key.</sub></td>
   </tr>
 </table>
 
@@ -167,21 +163,49 @@ Browse the [Terraform Registry namespace](https://registry.terraform.io/namespac
 
 ## Coming soon
 
-| Module | What it will cover |
-|--------|--------------------|
-| `messaging` | NATS accounts, Queues, and Topics & Events |
-| `autoscaling` | Instance groups, templates, and scaling policies behind a Load Balancer |
-| `hybrid-connectivity` | Site-to-site VPN and InterLink to on-premises networks |
-| `file-storage` | Shared NFS file systems for Instances and Kubernetes |
+<table width="100%">
+  <tr>
+    <th align="left" width="30%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt="">Module</th>
+    <th align="left" width="70%">What it will cover</th>
+  </tr>
+  <tr>
+    <td><code>messaging</code></td>
+    <td>NATS accounts, Queues, and Topics &amp; Events</td>
+  </tr>
+  <tr>
+    <td><code>autoscaling</code></td>
+    <td>Instance groups, templates, and scaling policies behind a Load Balancer</td>
+  </tr>
+  <tr>
+    <td><code>hybrid-connectivity</code></td>
+    <td>Site-to-site VPN and InterLink to on-premises networks</td>
+  </tr>
+  <tr>
+    <td><code>file-storage</code></td>
+    <td>Shared NFS file systems for Instances and Kubernetes</td>
+  </tr>
+</table>
 
 ## Community
 
-| | |
-|---|---|
-| **Ask or propose** | [Organization discussions](https://github.com/orgs/tf-scaleway-modules/discussions) for questions and new module ideas |
-| **Report or request** | The Issues tab of the module concerned |
-| **Contribute** | Pull requests into `main` with a [Conventional Commits](https://www.conventionalcommits.org/) title. Start with the [contributing guide](https://github.com/tf-scaleway-modules/.github/blob/main/CONTRIBUTING.md) |
-| **Report a vulnerability** | Privately, as described in the [security policy](https://github.com/tf-scaleway-modules/.github/blob/main/SECURITY.md) |
+<table width="100%">
+  <tr>
+    <td width="28%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b>Ask or propose</b></td>
+    <td width="72%"><a href="https://github.com/orgs/tf-scaleway-modules/discussions">Organization discussions</a> for questions and new module ideas</td>
+  </tr>
+  <tr>
+    <td width="28%"><b>Report or request</b></td>
+    <td width="72%">The Issues tab of the module concerned</td>
+  </tr>
+  <tr>
+    <td width="28%"><b>Contribute</b></td>
+    <td width="72%">Pull requests into <code>main</code> with a <a href="https://www.conventionalcommits.org/">Conventional Commits</a> title. Start with the <a href="https://github.com/tf-scaleway-modules/.github/blob/main/CONTRIBUTING.md">contributing guide</a></td>
+  </tr>
+  <tr>
+    <td width="28%"><b>Report a vulnerability</b></td>
+    <td width="72%">Privately, as described in the <a href="https://github.com/tf-scaleway-modules/.github/blob/main/SECURITY.md">security policy</a></td>
+  </tr>
+</table>
 
 ---
 
