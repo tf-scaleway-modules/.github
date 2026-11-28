@@ -11,7 +11,7 @@
 
 **Open source** and **community-maintained** Terraform & OpenTofu modules for **Scaleway**.
 
-This organization provides **reusable infrastructure modules** to help teams build, deploy, and operate workloads on **Scaleway** using Infrastructure as Code best practices. Each repository is mirrored from [GitLab](https://gitlab.com/leminnov/terraform/modules), where development and CI happen.
+This organization provides **reusable infrastructure modules** to help teams build, deploy, and operate workloads on **Scaleway** using Infrastructure as Code best practices.
 
 ## 🧱 What you'll find here
 
