@@ -1,0 +1,72 @@
+name: Bug report
+description: A module does not behave as documented.
+title: "fix: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Security problems must not be reported here**: use the
+        Security tab, "Report a vulnerability". Remove secrets, IDs and keys from everything
+        you paste.
+  - type: input
+    id: module-version
+    attributes:
+      label: Module version
+      description: The `version` you pin, or the git ref.
+      placeholder: "4.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - OpenTofu
+        - Terraform
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Tool and provider versions
+      description: Output of `tofu version` / `terraform version`.
+      placeholder: "OpenTofu v1.13.10, scaleway/scaleway v2.92.0"
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Minimal configuration
+      description: The smallest module block that reproduces the problem.
+      render: hcl
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the error or the relevant part of the plan output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Region/zone, workaround found, related issues.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: I removed secrets and identifiers from what I pasted.
+          required: true

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or usage help
+    url: https://github.com/orgs/tf-scaleway-modules/discussions/categories/q-a
+    about: Ask in the organization discussions (Q&A).
+  - name: Idea or new module proposal
+    url: https://github.com/orgs/tf-scaleway-modules/discussions/categories/ideas
+    about: Discuss open-ended ideas and new modules before opening an issue.
+  - name: Security vulnerability
+    url: https://github.com/tf-scaleway-modules/.github/blob/main/SECURITY.md
+    about: Never report vulnerabilities in public; use private vulnerability reporting.
