@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/hero.png" alt="TF Scaleway Modules: Terraform &amp; OpenTofu modules for Scaleway" width="900">
+  <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/hero.png?v=2" alt="TF Scaleway Modules: Terraform &amp; OpenTofu modules for Scaleway" width="900">
 </p>
 
 <p align="center">
@@ -64,11 +64,11 @@
 
 Twenty released modules, grouped by what you are building. Each name links to its repository; the badge shows the latest release.
 
-<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/found.svg" alt="Foundation &amp; Identity" width="100%">
+<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/found.svg?v=2" alt="Foundation &amp; Identity" width="100%">
 
 <table width="100%">
   <tr>
-    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-project">Project</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-project?label=" alt="latest release"><br><sub>Projects with an optional organization billing budget.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-project">Project</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-project?label=" alt="latest release"><br><sub>Projects with an optional organization billing budget.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-iam">IAM</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-iam?label=" alt="latest release"><br><sub>Users, applications, groups, policies, and API keys.</sub></td>
   </tr>
   <tr>
@@ -76,11 +76,11 @@ Twenty released modules, grouped by what you are building. Each name links to it
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/net.svg" alt="Networking &amp; Delivery" width="100%">
+<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/net.svg?v=2" alt="Networking &amp; Delivery" width="100%">
 
 <table width="100%">
   <tr>
-    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-network">Network</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-network?label=" alt="latest release"><br><sub>VPCs, Private Networks, Public Gateways, routes, and IPAM.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-network">Network</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-network?label=" alt="latest release"><br><sub>VPCs, Private Networks, Public Gateways, routes, and IPAM.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-load-balancer">Load Balancer</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-load-balancer?label=" alt="latest release"><br><sub>Private by default, with Let's Encrypt, ACLs, and routes.</sub></td>
   </tr>
   <tr>
@@ -89,11 +89,11 @@ Twenty released modules, grouped by what you are building. Each name links to it
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/comp.svg" alt="Compute &amp; Containers" width="100%">
+<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/comp.svg?v=2" alt="Compute &amp; Containers" width="100%">
 
 <table width="100%">
   <tr>
-    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-compute">Compute</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-compute?label=" alt="latest release"><br><sub>Instances, volumes, IPs, and security groups.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-compute">Compute</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-compute?label=" alt="latest release"><br><sub>Instances, volumes, IPs, and security groups.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-elastic-metal">Elastic Metal</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-elastic-metal?label=" alt="latest release"><br><sub>Elastic Metal bare-metal servers.</sub></td>
   </tr>
   <tr>
@@ -105,11 +105,11 @@ Twenty released modules, grouped by what you are building. Each name links to it
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/data.svg" alt="Data &amp; Storage" width="100%">
+<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/data.svg?v=2" alt="Data &amp; Storage" width="100%">
 
 <table width="100%">
   <tr>
-    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-storage">Storage</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-storage?label=" alt="latest release"><br><sub>Object Storage buckets and Block Storage volumes.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-storage">Storage</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-storage?label=" alt="latest release"><br><sub>Object Storage buckets and Block Storage volumes.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-rdb">RDB</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-rdb?label=" alt="latest release"><br><sub>PostgreSQL and MySQL, users, backups, and read replicas.</sub></td>
   </tr>
   <tr>
@@ -121,19 +121,19 @@ Twenty released modules, grouped by what you are building. Each name links to it
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/ai.svg" alt="AI" width="100%">
+<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/ai.svg?v=2" alt="AI" width="100%">
 
 <table width="100%">
   <tr>
-    <td colspan="2" valign="top" width="100%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-gen-ai">Gen AI</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-gen-ai?label=" alt="latest release"><br><sub>Managed Inference, custom models, and least-privilege API access.</sub></td>
+    <td colspan="2" valign="top" width="100%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-gen-ai">Gen AI</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-gen-ai?label=" alt="latest release"><br><sub>Managed Inference, custom models, and least-privilege API access.</sub></td>
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/ops.svg" alt="Operations &amp; Communication" width="100%">
+<img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/categories/ops.svg?v=2" alt="Operations &amp; Communication" width="100%">
 
 <table width="100%">
   <tr>
-    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-observability">Observability</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-observability?label=" alt="latest release"><br><sub>Cockpit data sources, scoped tokens, and the alert manager.</sub></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt=""><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-observability">Observability</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-observability?label=" alt="latest release"><br><sub>Cockpit data sources, scoped tokens, and the alert manager.</sub></td>
     <td valign="top" width="50%"><b><a href="https://github.com/tf-scaleway-modules/terraform-scaleway-transactional-email">Transactional Email</a></b>&nbsp; <img src="https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-transactional-email?label=" alt="latest release"><br><sub>SPF, DKIM, and DMARC records, validation, and a sending key.</sub></td>
   </tr>
 </table>
@@ -165,7 +165,7 @@ Browse the [Terraform Registry namespace](https://registry.terraform.io/namespac
 
 <table width="100%">
   <tr>
-    <th align="left" width="30%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt="">Module</th>
+    <th align="left" width="30%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt="">Module</th>
     <th align="left" width="70%">What it will cover</th>
   </tr>
   <tr>
@@ -190,7 +190,7 @@ Browse the [Terraform Registry namespace](https://registry.terraform.io/namespac
 
 <table width="100%">
   <tr>
-    <td width="28%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="1" align="right" alt=""><b>Ask or propose</b></td>
+    <td width="28%"><img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/spacer.svg" width="1200" height="0" align="right" alt=""><b>Ask or propose</b></td>
     <td width="72%"><a href="https://github.com/orgs/tf-scaleway-modules/discussions">Organization discussions</a> for questions and new module ideas</td>
   </tr>
   <tr>
