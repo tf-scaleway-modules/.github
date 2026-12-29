@@ -13,7 +13,7 @@ on:
 permissions: {}
 
 env:
-  MISE_VERSION: v2026.10.17
+  MISE_VERSION: v2026.12.15
   REPO_URL: ${{ github.server_url }}/${{ github.repository }}
 
 jobs:
