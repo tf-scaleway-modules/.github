@@ -1,0 +1,55 @@
+# Calls to the shared workflows of this repository, in every repository. The github/action crawler
+# only sees the actions used in steps, not the reusable workflows called by a job.
+name: "ci(deps): update the shared workflows"
+pipelineid: repositories/shared-workflows
+
+scms:
+  default:
+    kind: githubsearch
+    spec:
+      search: "{{ .callerQuery }}"
+      branch: ^main$
+      limit: 0
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      commitusingapi: true
+      commitmessage:
+        type: ci
+        scope: deps
+
+actions:
+  default:
+    kind: github/pullrequest
+    scmid: default
+    title: "ci(deps): update the shared workflows"
+    spec:
+      labels: [dependencies]
+
+sources:
+  version:
+    name: Latest version of the shared workflows
+    kind: githubrelease
+    spec: &release
+      owner: tf-scaleway-modules
+      repository: .github
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      versionfilter:
+        kind: semver
+  commit:
+    name: Commit of this version
+    kind: githubrelease
+    spec:
+      <<: *release
+      key: taghash
+
+targets:
+  workflows:
+    name: 'ci(deps): update the shared workflows to {{ source "version" }}'
+    kind: file
+    scmid: default
+    disablesourceinput: true
+    spec:
+      files:
+        - .github/workflows/*.yml
+      searchpattern: true
+      matchpattern: '(tf-scaleway-modules/\.github/\.github/workflows/[a-z-]+\.yml)@[0-9a-f]{40} # v[0-9.]+'
+      replacepattern: '${1}@{{ source "commit" }} # {{ source "version" }}'
