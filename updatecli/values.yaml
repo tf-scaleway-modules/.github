@@ -1,5 +1,7 @@
 # Shared by every manifest. Repositories are discovered, so a new module needs no change here.
 repositoryQuery: org:tf-scaleway-modules archived:false
+# Every repository calling the shared workflows, so all but this one.
+callerQuery: org:tf-scaleway-modules archived:false -repo:tf-scaleway-modules/.github
 moduleQuery: org:tf-scaleway-modules terraform-scaleway in:name archived:false
 
 # Cooldown: a version published more recently is not proposed.
