@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  MISE_VERSION: v2026.10.17
+  MISE_VERSION: v2026.12.15
 
 jobs:
   workflows:

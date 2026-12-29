@@ -14,8 +14,8 @@ on:
 permissions: {}
 
 env:
-  MISE_VERSION: v2026.10.17
-  OSV_SCANNER_VERSION: "2.3.5"
+  MISE_VERSION: v2026.12.15
+  OSV_SCANNER_VERSION: "2.8.1"
 
 jobs:
   pre-commit:
