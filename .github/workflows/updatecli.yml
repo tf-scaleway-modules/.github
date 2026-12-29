@@ -56,11 +56,11 @@ jobs:
 
       - name: Create the installation token
         id: token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0 zizmor: ignore[github-app] it updates every repository
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ secrets.UPDATECLI_APP_CLIENT_ID }}
           private-key: ${{ secrets.UPDATECLI_APP_PRIVATE_KEY }}
-          owner: tf-scaleway-modules
+          owner: tf-scaleway-modules # zizmor: ignore[github-app] it updates every repository
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
