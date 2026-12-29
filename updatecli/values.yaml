@@ -1,7 +1,5 @@
 # Shared by every manifest. Repositories are discovered, so a new module needs no change here.
 repositoryQuery: org:tf-scaleway-modules archived:false
-# Every repository calling the shared workflows, so all but this one.
-callerQuery: org:tf-scaleway-modules archived:false -repo:tf-scaleway-modules/.github
 moduleQuery: org:tf-scaleway-modules terraform-scaleway in:name archived:false
 
 # Cooldown: a version published more recently is not proposed.
@@ -16,6 +14,11 @@ miseTools:
   - {key: trivy, repository: aquasecurity/trivy}
   - {key: git-cliff, repository: orhun/git-cliff}
   - {key: pre-commit, repository: pre-commit/pre-commit}
+
+# Hooks of the .pre-commit-config.yaml of the modules. A hook added to the modules is added here too.
+preCommitHooks:
+  - pre-commit/pre-commit-hooks
+  - antonbabenko/pre-commit-terraform
 
 # Pins of this repository: the shared workflows and its own mise.toml.
 sharedPins:

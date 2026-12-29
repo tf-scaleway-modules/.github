@@ -1,0 +1,110 @@
+# Every dependency of a module in one pull request: the calls to the shared workflows, the pre-commit
+# hooks and the tools of mise.toml. A single pipeline gives a single branch, so do not split it.
+# The "file" resource is used everywhere:
+# - "toml" would drop the comments of mise.toml;
+# - the github/action crawler does not see the reusable workflows called by a job;
+# - the precommit crawler makes its own pull request and has no minimum age.
+name: "build(deps): update the dependencies"
+pipelineid: modules/dependencies
+
+scms:
+  default:
+    kind: githubsearch
+    spec:
+      search: "{{ .moduleQuery }}"
+      branch: ^main$
+      limit: 0
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      commitusingapi: true
+      commitmessage:
+        type: build
+        scope: deps
+
+actions:
+  default:
+    kind: github/pullrequest
+    scmid: default
+    title: "build(deps): update the dependencies"
+    spec:
+      labels: [dependencies]
+
+sources:
+  # No minimum age: these are our own releases.
+  workflows-version:
+    name: Latest version of the shared workflows
+    kind: githubrelease
+    spec: &release
+      owner: tf-scaleway-modules
+      repository: .github
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      versionfilter:
+        kind: semver
+  workflows-commit:
+    name: Commit of this version
+    kind: githubrelease
+    spec:
+      <<: *release
+      key: taghash
+{{- range .preCommitHooks }}
+  {{ . | replace "/" "-" }}:
+    name: Latest {{ . }}
+    kind: githubrelease
+    spec:
+      owner: {{ (splitList "/" .) | first }}
+      repository: {{ (splitList "/" .) | last }}
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      versionfilter:
+        kind: semver
+      age:
+        minimum: {{ $.minimumAge }}
+{{- end }}
+{{- range .miseTools }}
+  {{ .key }}:
+    name: Latest {{ .key }}
+    kind: githubrelease
+    spec:
+      owner: {{ (splitList "/" .repository) | first }}
+      repository: {{ (splitList "/" .repository) | last }}
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      versionfilter:
+        kind: semver
+      age:
+        minimum: {{ $.minimumAge }}
+    transformers:
+      - trimprefix: v
+{{- end }}
+
+targets:
+  workflows:
+    name: 'build(deps): update the shared workflows to {{ "{{" }} source "workflows-version" {{ "}}" }}'
+    kind: file
+    scmid: default
+    disablesourceinput: true
+    spec:
+      files:
+        - .github/workflows/*.yml
+      searchpattern: true
+      matchpattern: '(tf-scaleway-modules/\.github/\.github/workflows/[a-z-]+\.yml)@[0-9a-f]{40} # v[0-9.]+'
+      replacepattern: '${1}@{{ "{{" }} source "workflows-commit" {{ "}}" }} # {{ "{{" }} source "workflows-version" {{ "}}" }}'
+{{- range .preCommitHooks }}
+  {{ . | replace "/" "-" }}:
+    name: 'build(deps): update {{ . }} to {{ "{{" }} source "{{ . | replace "/" "-" }}" {{ "}}" }}'
+    kind: file
+    scmid: default
+    sourceid: {{ . | replace "/" "-" }}
+    spec:
+      file: .pre-commit-config.yaml
+      matchpattern: '(repo: https://github\.com/{{ . }}(?:\.git)?\n\s+rev: )v[0-9.]+'
+      replacepattern: '${1}{{ "{{" }} source "{{ . | replace "/" "-" }}" {{ "}}" }}'
+{{- end }}
+{{- range .miseTools }}
+  {{ .key }}:
+    name: "build(deps): update {{ .key }} to {{ "{{" }} source \"{{ .key }}\" {{ "}}" }}"
+    kind: file
+    scmid: default
+    sourceid: {{ .key }}
+    spec:
+      file: mise.toml
+      matchpattern: "(?m)^{{ .key }} = '[^']*'"
+      replacepattern: "{{ .key }} = '{{ "{{" }} source \"{{ .key }}\" {{ "}}" }}'"
+{{- end }}

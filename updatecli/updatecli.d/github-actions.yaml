@@ -1,4 +1,4 @@
-# Actions and shared workflows pinned by commit SHA, in every repository.
+# Actions pinned by commit SHA and used in the steps of a workflow, in every repository.
 name: "build(deps): update GitHub Actions"
 pipelineid: repositories/github-actions
 

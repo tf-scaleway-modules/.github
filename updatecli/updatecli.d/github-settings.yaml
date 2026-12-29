@@ -1,15 +1,16 @@
-# Calls to the shared workflows of this repository, in every repository. The github/action crawler
+# Calls to the shared workflows of this repository, in github-settings (modules.yaml covers
+# the modules). The github/action crawler
 # only sees the actions used in steps, not the reusable workflows called by a job.
 name: "ci(deps): update the shared workflows"
-pipelineid: repositories/shared-workflows
+pipelineid: github-settings/shared-workflows
 
 scms:
   default:
-    kind: githubsearch
+    kind: github
     spec:
-      search: "{{ .callerQuery }}"
-      branch: ^main$
-      limit: 0
+      owner: tf-scaleway-modules
+      repository: github-settings
+      branch: main
       token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
       commitusingapi: true
       commitmessage:
