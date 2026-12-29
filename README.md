@@ -40,9 +40,10 @@ then proposes the new version in every module. Renaming a job, or removing an in
 
 ## Dependency updates
 
-[Updatecli](https://www.updatecli.io/) runs every Monday (`updatecli.yml`) and opens one pull request
-per repository and per kind: GitHub Actions, shared workflows, pre-commit hooks, `mise.toml`
-tools. Where the source gives a date, a third-party version must be 7 days old.
+[Updatecli](https://www.updatecli.io/) runs every Monday (`updatecli.yml`). It opens one pull request
+per module, with the shared workflows, the pre-commit hooks and the `mise.toml` tools together
+(`modules.yaml`). GitHub Actions used directly in a workflow, the tools of this repository and
+`github-settings` have their own. A third-party version must be 7 days old.
 
 Try it locally, without changing anything:
 
