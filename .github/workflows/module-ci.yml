@@ -1,0 +1,234 @@
+# Shared CI of the Terraform/OpenTofu modules. Called by .github/workflows/ci.yml of each module.
+# Tool versions come from the mise.toml of the calling repository, the single source of pins.
+# Branch rulesets require the job "Required", so a check added here applies to every module.
+name: Module CI
+
+on:
+  workflow_call:
+    inputs:
+      use-cache:
+        description: Restore and save caches. Turned off for releases.
+        type: boolean
+        default: true
+
+permissions: {}
+
+env:
+  MISE_VERSION: v2026.10.17
+  OSV_SCANNER_VERSION: "2.3.5"
+
+jobs:
+  pre-commit:
+    name: Pre-commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the tools of mise.toml
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: ${{ inputs.use-cache }}
+
+      - name: Cache pre-commit
+        if: inputs.use-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml', 'mise.toml') }}
+
+      - name: Run pre-commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pre-commit run -a -v --show-diff-on-failure --color always
+
+  openspec:
+    name: OpenSpec
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+
+      - name: Install OpenSpec
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install_args: node npm:@fission-ai/openspec
+          cache: false
+
+      - name: Validate specs and changes
+        run: openspec validate --all --strict
+
+  validate-opentofu:
+    name: OpenTofu Validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+
+      - &install-opentofu
+        name: Install OpenTofu
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install_args: opentofu
+          cache: false
+
+      - name: Init, validate and format check
+        run: |
+          set -eu
+          tofu init -backend=false
+          tofu validate
+          tofu fmt -check -recursive
+
+      # Mock provider: no Scaleway account and no key.
+      - name: Unit tests
+        run: tofu test
+
+  validate-terraform:
+    name: Terraform Validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+
+      - name: Install Terraform
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install_args: terraform
+          cache: false
+
+      - name: Validate the module and every example
+        run: |
+          set -eu
+          for d in . examples/*/; do
+            [ -d "$d" ] || continue
+            echo "::group::$d"
+            (cd "$d" && terraform init -backend=false && terraform validate)
+            echo "::endgroup::"
+          done
+
+  validate-examples:
+    name: Validate Examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+
+      - *install-opentofu
+
+      - name: Validate every example and the integration fixture
+        run: |
+          set -eu
+          for d in examples/*/ tests/integration/; do
+            [ -d "$d" ] || continue
+            echo "::group::$d"
+            (cd "$d" && tofu init -backend=false && tofu validate)
+            echo "::endgroup::"
+          done
+
+  validate-tflint:
+    name: TFLint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+
+      - name: Install TFLint
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install_args: tflint
+          cache: false
+
+      - name: Run TFLint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tflint --init
+          tflint --recursive
+
+  security-trivy:
+    name: Trivy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+
+      - name: Install Trivy
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install_args: trivy
+          cache: false
+
+      - name: Misconfigurations
+        run: |
+          set -eu
+          if [ -f .trivyignore.yaml ]; then set -- --ignorefile .trivyignore.yaml; else set --; fi
+          trivy config --exit-code 1 --severity MEDIUM,HIGH,CRITICAL --skip-dirs '**/.terraform' "$@" .
+
+      - name: Secrets and vulnerabilities
+        run: |
+          trivy fs --exit-code 1 --scanners vuln,secret --severity MEDIUM,HIGH,CRITICAL \
+            --ignore-unfixed --skip-dirs '**/.terraform' .
+
+  # Informative: an advisory published today must not block an unrelated pull request.
+  osv-scanner:
+    name: OSV Scanner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+
+      - name: Install OSV Scanner (checksum verified)
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          base="https://github.com/google/osv-scanner/releases/download/v${OSV_SCANNER_VERSION}"
+          curl -fsSLO "$base/osv-scanner_linux_amd64"
+          curl -fsSLO "$base/osv-scanner_SHA256SUMS"
+          grep ' osv-scanner_linux_amd64$' osv-scanner_SHA256SUMS | sha256sum -c -
+          sudo install -m 0755 osv-scanner_linux_amd64 /usr/local/bin/osv-scanner
+
+      - name: Run OSV Scanner
+        run: osv-scanner scan source --allow-no-lockfiles -r .
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+
+  # The only CI check the branch rulesets need.
+  required:
+    name: Required
+    if: always()
+    needs: [pre-commit, openspec, validate-opentofu, validate-terraform, validate-examples, validate-tflint, security-trivy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every required job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e 'all(.[]; .result == "success")' <<< "$NEEDS" > /dev/null

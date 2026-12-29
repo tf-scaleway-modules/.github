@@ -3,6 +3,9 @@
 Thanks for helping. Every module in this organization follows the same workflow, described
 here once. A module's own `README.md`, `AGENTS.md` or `TESTING.md` may add specifics.
 
+New here? Pick a [good first issue](https://github.com/search?q=org%3Atf-scaleway-modules+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues).
+How decisions are made and how to become a maintainer: [governance](GOVERNANCE.md).
+
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues
 never go in public issues: see the [security policy](SECURITY.md).
 
@@ -25,8 +28,8 @@ issue or discussion first so the design can be agreed before you write the code.
    (`fix/short-description`, `feat/short-description`, ...).
 2. Make your change, with tests and docs (see the checklist below).
 3. Open a pull request **into `main`**. `main` is the only long-lived branch.
-4. CI runs on your pull request. On a first contribution a maintainer approves the run
-   first (GitHub requires it for outside contributors).
+4. CI runs on your pull request, once a maintainer has approved the run (required for outside
+   contributors). Your commits do not need to be signed.
 5. A code owner reviews it. When it is approved and green, it is **squash-merged**: your
    pull request becomes one commit on `main` whose message is the pull request title.
 6. Releases are cut by maintainers by tagging `main` (`vX.Y.Z`); the GitHub release and the

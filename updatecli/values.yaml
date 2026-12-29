@@ -1,0 +1,24 @@
+# Shared by every manifest. Repositories are discovered, so a new module needs no change here.
+repositoryQuery: org:tf-scaleway-modules archived:false
+moduleQuery: org:tf-scaleway-modules terraform-scaleway in:name archived:false
+
+# Cooldown: a version published more recently is not proposed.
+minimumAge: 7d
+
+# Tools pinned in the mise.toml of the modules. "key" is the TOML key, "repository" its releases.
+miseTools:
+  - {key: opentofu, repository: opentofu/opentofu}
+  - {key: terraform, repository: hashicorp/terraform}
+  - {key: tflint, repository: terraform-linters/tflint}
+  - {key: terraform-docs, repository: terraform-docs/terraform-docs}
+  - {key: trivy, repository: aquasecurity/trivy}
+  - {key: git-cliff, repository: orhun/git-cliff}
+  - {key: pre-commit, repository: pre-commit/pre-commit}
+
+# Pins of this repository: the shared workflows and its own mise.toml.
+sharedPins:
+  - {id: mise, repository: jdx/mise, pattern: 'MISE_VERSION: v[0-9.]+', prefix: 'MISE_VERSION: v', suffix: '', files: [.github/workflows/module-ci.yml, .github/workflows/module-release.yml, .github/workflows/module-integration.yml, .github/workflows/lint.yml, .github/workflows/updatecli.yml]}
+  - {id: osv-scanner, repository: google/osv-scanner, pattern: 'OSV_SCANNER_VERSION: "[0-9.]+"', prefix: 'OSV_SCANNER_VERSION: "', suffix: '"', files: [.github/workflows/module-ci.yml]}
+  - {id: actionlint, repository: rhysd/actionlint, pattern: 'actionlint = "[0-9.]+"', prefix: 'actionlint = "', suffix: '"', files: [mise.toml]}
+  - {id: zizmor, repository: zizmorcore/zizmor, pattern: 'zizmor = "[0-9.]+"', prefix: 'zizmor = "', suffix: '"', files: [mise.toml]}
+  - {id: updatecli, repository: updatecli/updatecli, pattern: 'updatecli = "[0-9.]+"', prefix: 'updatecli = "', suffix: '"', files: [mise.toml]}

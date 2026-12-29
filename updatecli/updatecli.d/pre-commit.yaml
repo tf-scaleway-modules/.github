@@ -1,0 +1,31 @@
+# Hook revisions of .pre-commit-config.yaml, in every repository.
+name: "build(deps): update pre-commit hooks"
+pipelineid: repositories/pre-commit
+
+scms:
+  default:
+    kind: githubsearch
+    spec:
+      search: "{{ .repositoryQuery }}"
+      branch: ^main$
+      limit: 0
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      commitusingapi: true
+      commitmessage:
+        type: build
+        scope: deps
+
+actions:
+  default:
+    kind: github/pullrequest
+    scmid: default
+    title: "build(deps): update pre-commit hooks"
+    spec:
+      labels: [dependencies]
+
+autodiscovery:
+  scmid: default
+  actionid: default
+  groupby: all
+  crawlers:
+    precommit: {}

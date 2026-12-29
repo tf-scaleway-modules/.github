@@ -1,0 +1,42 @@
+# Shared push of main and the v* tags to the read-only GitLab backup of the calling module.
+# GITLAB_MIRROR_SSH_KEY is a secret of the caller's environment gitlab-mirror (main and v* tags).
+name: Module mirror to GitLab
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  mirror:
+    name: Mirror to GitLab
+    if: github.repository_owner == 'tf-scaleway-modules'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: gitlab-mirror
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push main and tags to the GitLab backup
+        env:
+          SSH_KEY: ${{ secrets.GITLAB_MIRROR_SSH_KEY }}
+        run: |
+          set -eu
+          if [ -z "$SSH_KEY" ]; then
+            echo "::error::GITLAB_MIRROR_SSH_KEY is not set in the environment gitlab-mirror"
+            exit 1
+          fi
+          target="git@gitlab.com:leminnov/terraform/modules/${GITHUB_REPOSITORY#*/terraform-}.git"
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/gitlab_mirror)
+          # gitlab.com ED25519, SHA256:eUXGGm1YGsMAS7vkcx6JOJdOGHPem5gQp4taiCfCLB8
+          echo 'gitlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAfuCHKVTjquxvt6CM6tdG4SLp1Btn/nOeHHE5UOzRdf' > ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND='ssh -i ~/.ssh/gitlab_mirror -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes'
+          git fetch --no-tags origin '+refs/heads/main:refs/remotes/origin/main' '+refs/tags/v*:refs/tags/v*'
+          git push "$target" 'refs/remotes/origin/main:refs/heads/main' 'refs/tags/v*:refs/tags/v*'

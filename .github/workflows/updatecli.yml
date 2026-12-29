@@ -1,0 +1,73 @@
+# Opens the dependency pull requests of every repository of the organization (updatecli/).
+# It uses a GitHub App, not GITHUB_TOKEN: a pull request opened with GITHUB_TOKEN cannot reach
+# other repositories, and its CI would wait for a manual approval. See README.md for the setup.
+name: Updatecli
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Open the pull requests (otherwise only show the differences)
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: updatecli
+  cancel-in-progress: false
+
+env:
+  MISE_VERSION: v2026.10.17
+
+jobs:
+  updatecli:
+    name: Update dependencies
+    if: github.repository == 'tf-scaleway-modules/.github'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    environment: updatecli
+    permissions:
+      contents: read
+    steps:
+      - name: Check the GitHub App secrets
+        env:
+          CLIENT_ID: ${{ secrets.UPDATECLI_APP_CLIENT_ID }}
+          PRIVATE_KEY: ${{ secrets.UPDATECLI_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$CLIENT_ID" ] || [ -z "$PRIVATE_KEY" ]; then
+            echo "::error title=Updatecli NOT RUN::UPDATECLI_APP_CLIENT_ID / UPDATECLI_APP_PRIVATE_KEY are not set in the environment updatecli (see README.md)"
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install updatecli
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install_args: updatecli
+          cache: false
+
+      - name: Create the installation token
+        id: token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.UPDATECLI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UPDATECLI_APP_PRIVATE_KEY }}
+          owner: tf-scaleway-modules # zizmor: ignore[github-app] it updates every repository
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+
+      - name: Run updatecli
+        env:
+          UPDATECLI_GITHUB_TOKEN: ${{ steps.token.outputs.token }}
+          COMMAND: ${{ (github.event_name == 'schedule' || inputs.apply) && 'apply' || 'diff' }}
+        working-directory: updatecli
+        run: updatecli pipeline "$COMMAND" --config updatecli.d --values values.yaml
