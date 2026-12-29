@@ -1,0 +1,90 @@
+# Shared release of the modules. Called by .github/workflows/release.yml of each module on a
+# vX.Y.Z tag. Releases are immutable: publish a new version instead of moving a tag.
+name: Module release
+
+on:
+  workflow_call:
+    inputs:
+      dry-run:
+        description: Run every check and render the notes without publishing.
+        type: boolean
+        default: false
+
+permissions: {}
+
+env:
+  MISE_VERSION: v2026.10.17
+  REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+
+jobs:
+  validate:
+    name: Validate
+    permissions:
+      contents: read
+    uses: ./.github/workflows/module-ci.yml
+    with:
+      use-cache: false
+
+  verify-changelog:
+    name: Verify CHANGELOG
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - &install-git-cliff
+        name: Install git-cliff
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install_args: git-cliff
+          cache: false
+
+      # On a dry run the branch may hold unreleased commits, so a difference only warns.
+      - name: CHANGELOG.md is up to date
+        env:
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          set -eu
+          git-cliff --config .cliff.toml --output "$RUNNER_TEMP/CHANGELOG.md"
+          if diff CHANGELOG.md "$RUNNER_TEMP/CHANGELOG.md"; then
+            echo "CHANGELOG.md is up to date"
+          elif [ "$DRY_RUN" = true ]; then
+            echo "::warning::CHANGELOG.md does not include the unreleased commits"
+          else
+            echo "::error::CHANGELOG.md is outdated: run 'mise run changelog' and merge it before tagging"
+            exit 1
+          fi
+
+  create-release:
+    name: Create Release
+    needs: [validate, verify-changelog]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - *checkout
+
+      - *install-git-cliff
+
+      - name: Render the release notes
+        run: |
+          set -eu
+          git-cliff --config .cliff.toml --latest --strip header --output RELEASE_NOTES.md
+          cat RELEASE_NOTES.md
+
+      - name: Publish the GitHub release
+        if: ${{ !inputs.dry-run && github.ref_type == 'tag' }}
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          name: "Release ${{ github.ref_name }}"
+          body_path: RELEASE_NOTES.md
+          files: CHANGELOG.md

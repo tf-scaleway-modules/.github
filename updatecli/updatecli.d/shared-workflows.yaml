@@ -1,0 +1,57 @@
+# Tool pins of this repository: the shared workflows and mise.toml.
+name: "build(deps): update the shared workflow tools"
+pipelineid: dotgithub/tools
+
+scms:
+  default:
+    kind: github
+    spec:
+      owner: tf-scaleway-modules
+      repository: .github
+      branch: main
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      commitusingapi: true
+      commitmessage:
+        type: build
+        scope: deps
+
+actions:
+  default:
+    kind: github/pullrequest
+    scmid: default
+    title: "build(deps): update the shared workflow tools"
+    spec:
+      labels: [dependencies]
+
+sources:
+{{- range .sharedPins }}
+  {{ .id }}:
+    name: Latest {{ .id }}
+    kind: githubrelease
+    spec:
+      owner: {{ (splitList "/" .repository) | first }}
+      repository: {{ (splitList "/" .repository) | last }}
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      versionfilter:
+        kind: semver
+      age:
+        minimum: {{ $.minimumAge }}
+    transformers:
+      - trimprefix: v
+{{- end }}
+
+targets:
+{{- range .sharedPins }}
+  {{ .id }}:
+    name: "build(deps): update {{ .id }} to {{ "{{" }} source \"{{ .id }}\" {{ "}}" }}"
+    kind: file
+    scmid: default
+    sourceid: {{ .id }}
+    spec:
+      files:
+{{- range .files }}
+        - {{ . }}
+{{- end }}
+      matchpattern: '{{ .pattern }}'
+      replacepattern: '{{ .prefix }}{{ "{{" }} source "{{ .id }}" {{ "}}" }}{{ .suffix }}'
+{{- end }}

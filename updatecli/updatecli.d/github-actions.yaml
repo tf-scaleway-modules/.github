@@ -1,0 +1,34 @@
+# Actions and shared workflows pinned by commit SHA, in every repository.
+name: "build(deps): update GitHub Actions"
+pipelineid: repositories/github-actions
+
+scms:
+  default:
+    kind: githubsearch
+    spec:
+      search: "{{ .repositoryQuery }}"
+      branch: ^main$
+      limit: 0
+      token: '{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}'
+      commitusingapi: true
+      commitmessage:
+        type: build
+        scope: deps
+
+actions:
+  default:
+    kind: github/pullrequest
+    scmid: default
+    title: "build(deps): update GitHub Actions"
+    spec:
+      labels: [dependencies]
+
+autodiscovery:
+  scmid: default
+  actionid: default
+  groupby: all
+  crawlers:
+    github/action:
+      digest: true
+      age:
+        minimum: {{ .minimumAge }}

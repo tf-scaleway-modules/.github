@@ -1,0 +1,5 @@
+[tools]
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
+updatecli = "0.127.0"
+zizmor = "1.33.1"
