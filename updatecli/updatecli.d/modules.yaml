@@ -61,6 +61,15 @@ sources:
 {{- range .miseTools }}
   {{ .key }}:
     name: Latest {{ .key }}
+{{- if .goModule }}
+    kind: golang/module
+    spec:
+      module: {{ .goModule }}
+      versionfilter:
+        kind: semver
+      age:
+        minimum: {{ $.minimumAge }}
+{{- else }}
     kind: githubrelease
     spec:
       owner: {{ (splitList "/" .repository) | first }}
@@ -70,6 +79,7 @@ sources:
         kind: semver
       age:
         minimum: {{ $.minimumAge }}
+{{- end }}
     transformers:
       - trimprefix: v
 {{- end }}
