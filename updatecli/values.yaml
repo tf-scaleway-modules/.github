@@ -11,7 +11,9 @@ miseTools:
   - {key: terraform, repository: hashicorp/terraform}
   - {key: tflint, repository: terraform-linters/tflint}
   - {key: terraform-docs, repository: terraform-docs/terraform-docs}
-  - {key: trivy, repository: aquasecurity/trivy}
+  # The aquasecurity organization only accepts API tokens from its own IP addresses, so the GitHub App
+  # is refused: the versions come from the public Go module proxy.
+  - {key: trivy, goModule: github.com/aquasecurity/trivy}
   - {key: git-cliff, repository: orhun/git-cliff}
   - {key: pre-commit, repository: pre-commit/pre-commit}
 
